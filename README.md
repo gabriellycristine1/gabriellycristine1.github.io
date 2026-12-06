@@ -1,4 +1,4 @@
-# gabi.dev
+# Gabrielly.dev
 Abra index.html no navegador ou execute `python -m http.server 8000` nesta pasta e acesse http://localhost:8000.
 
 Antes de publicar:
