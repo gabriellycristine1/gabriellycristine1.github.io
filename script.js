@@ -1,0 +1,9 @@
+// Preencha somente com seus contatos reais antes de publicar.
+const contacts = { whatsapp: '', email: '', github: '', linkedin: '' };
+const socials = document.querySelector('#socials');
+for (const [label,url] of [['GitHub',contacts.github],['LinkedIn',contacts.linkedin],['E-mail',contacts.email ? 'mailto:'+contacts.email : ''],['WhatsApp',contacts.whatsapp ? 'https://wa.me/'+contacts.whatsapp : '']]) {
+ if (!url) continue; const a=document.createElement('a'); a.href=url; a.textContent=label+' ↗'; a.className='text-link'; socials.append(a);
+}
+document.querySelector('#year').textContent=new Date().getFullYear();
+document.querySelector('#quote').addEventListener('submit', async e=>{e.preventDefault();const message='Olá, Gabi! Gostaria de um orçamento.\nProjeto: '+document.querySelector('#kind').value+'\nDetalhes: '+document.querySelector('#details').value;const feedback=document.querySelector('#feedback');if(contacts.whatsapp){location.href='https://wa.me/'+contacts.whatsapp+'?text='+encodeURIComponent(message);return;}if(contacts.email){location.href='mailto:'+contacts.email+'?subject='+encodeURIComponent('Solicitação de orçamento')+'&body='+encodeURIComponent(message);return;}try{await navigator.clipboard.writeText(message);feedback.textContent='Solicitação copiada. Canal de contato ainda não configurado.';}catch{feedback.textContent='Canal de contato ainda não configurado. Nenhuma mensagem foi enviada.';}});
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}},{threshold:.08});document.querySelectorAll('.section').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal');observer.observe(el);}});}
