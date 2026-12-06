@@ -13,3 +13,11 @@ O card aponta para projects/finanflow/index.html, com capturas reais e ZIP do c�
 
 ## AgendaFlow 3.1
 Página em `projects/agendaflow/index.html`, com galeria anonimizada e link para o GitHub. A aplicação Flask precisa de hospedagem própria. Preserve sua configuração local de contatos ao atualizar o portfólio.
+
+## Version 5.0 — International Edition / English
+Portuguese and English static pages, with a language selector on every page, browser language detection and localStorage preference. English pages use `en.html`; Portuguese pages use `index.html`. Screenshots and downloadable applications retain their original language. Contact requests use the selected language.
+
+Run `python -m http.server 8000` from this directory and open http://localhost:8000. Configure your real contact details in `script.js` before publishing; the archive contains blank placeholders. Publish all files to GitHub Pages. FinanFlow and AgendaFlow require separate hosting for their interactive backends. Café Aurora uses illustrative remote photos; verify licenses and availability. When updating text, maintain both language pages. Existing local contact settings should be copied into the new script without replacing its translated logic.
+
+## Versão 5.0 — Português
+Seletor PT/EN em todas as páginas, preferência salva e detecção do idioma do navegador. As capturas e os aplicativos originais permanecem em português. Mantenha as duas versões HTML sincronizadas ao editar conteúdo. Copie seus contatos reais para o novo script sem substituir a lógica bilíngue.
